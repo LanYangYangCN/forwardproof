@@ -1,0 +1,11 @@
+{
+  "schema": "forwardproof.policy.v1",
+  "name": "只读单值头 X-Real-IP：没有链式证据可核对",
+  "trust": { "mode": "list", "list": ["10.0.0.1"] },
+  "source": { "headers": ["x-real-ip"] },
+  "strategy": "rightmost-untrusted",
+  "parse": { "malformed": "stop", "mapped": "fold", "port": "strip", "multiHeader": "join", "empty": "skip" },
+  "fallback": "peer",
+  "derivedClientPrivate": "reject",
+  "peerMode": "consult"
+}

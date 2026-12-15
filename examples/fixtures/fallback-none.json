@@ -1,0 +1,11 @@
+{
+  "schema": "forwardproof.policy.v1",
+  "name": "fallback=none：派生失败返回空值",
+  "trust": { "mode": "list", "list": ["10.0.0.1"] },
+  "source": { "headers": ["x-forwarded-for"] },
+  "strategy": "rightmost-untrusted",
+  "parse": { "malformed": "stop", "mapped": "fold", "port": "strip", "multiHeader": "join", "empty": "skip" },
+  "fallback": "none",
+  "derivedClientPrivate": "reject",
+  "peerMode": "consult"
+}

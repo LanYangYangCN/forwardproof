@@ -1,0 +1,11 @@
+{
+  "schema": "forwardproof.policy.v1",
+  "name": "策略把 strategy 标为 opaque：该处行为不在模型内",
+  "trust": { "mode": "list", "list": ["10.0.0.1"] },
+  "source": { "headers": ["x-forwarded-for"] },
+  "strategy": "opaque",
+  "parse": { "malformed": "stop", "mapped": "fold", "port": "strip", "multiHeader": "join", "empty": "skip" },
+  "fallback": "peer",
+  "derivedClientPrivate": "reject",
+  "peerMode": "consult"
+}

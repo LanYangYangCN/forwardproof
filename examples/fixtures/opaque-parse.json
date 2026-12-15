@@ -1,0 +1,7 @@
+{
+  "schema": "forwardproof.policy.v1",
+  "name": "嵌套 dial 弃权：parse.port 写成 opaque（不能静默当成 strip）",
+  "trust": { "mode": "list", "list": ["10.0.0.1"] },
+  "parse": { "port": "opaque" },
+  "derivedClientPrivate": "reject"
+}

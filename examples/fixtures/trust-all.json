@@ -1,0 +1,11 @@
+{
+  "schema": "forwardproof.policy.v1",
+  "name": "trust.mode=all：任何对端都被信任",
+  "trust": { "mode": "all" },
+  "source": { "headers": ["x-forwarded-for"] },
+  "strategy": "rightmost-untrusted",
+  "parse": { "malformed": "stop", "mapped": "fold", "port": "strip", "multiHeader": "join", "empty": "skip" },
+  "fallback": "peer",
+  "derivedClientPrivate": "reject",
+  "peerMode": "consult"
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "forwardproof.policy.v1",
+  "name": "strategy=leftmost-untrusted：从最远端开始找不被信任的条目",
+  "trust": { "mode": "list", "list": ["10.0.0.1"] },
+  "source": { "headers": ["x-forwarded-for"] },
+  "strategy": "leftmost-untrusted",
+  "parse": { "malformed": "stop", "mapped": "fold", "port": "strip", "multiHeader": "join", "empty": "skip" },
+  "fallback": "peer",
+  "derivedClientPrivate": "reject",
+  "peerMode": "consult"
+}

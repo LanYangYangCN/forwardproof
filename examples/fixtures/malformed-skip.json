@@ -1,0 +1,11 @@
+{
+  "schema": "forwardproof.policy.v1",
+  "name": "parse.malformed=skip：越过非法条目继续往左",
+  "trust": { "mode": "list", "list": ["10.0.0.1"] },
+  "source": { "headers": ["x-forwarded-for"] },
+  "strategy": "rightmost-untrusted",
+  "parse": { "malformed": "skip", "mapped": "fold", "port": "strip", "multiHeader": "join", "empty": "skip" },
+  "fallback": "peer",
+  "derivedClientPrivate": "reject",
+  "peerMode": "consult"
+}

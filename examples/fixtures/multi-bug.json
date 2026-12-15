@@ -1,0 +1,11 @@
+{
+  "schema": "forwardproof.policy.v1",
+  "name": "多缺陷叠加：信任整个私网段 + 取最左条目 + 越过非法条目 + 原文兜底",
+  "trust": { "mode": "list", "list": ["10.0.0.0/8"] },
+  "source": { "headers": ["x-forwarded-for"] },
+  "strategy": "leftmost",
+  "parse": { "malformed": "skip", "mapped": "fold", "port": "strip", "multiHeader": "join", "empty": "skip" },
+  "fallback": "literal-header",
+  "derivedClientPrivate": "allow",
+  "peerMode": "consult"
+}

@@ -1,0 +1,4 @@
+{
+  "schema": "forwardproof.policy.v1",
+  "name": "极简策略：连 trust 字段都省略，全部取默认值"
+}

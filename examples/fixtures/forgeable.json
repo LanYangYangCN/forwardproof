@@ -1,0 +1,11 @@
+{
+  "schema": "forwardproof.policy.v1",
+  "name": "可伪造：信任整个私网段 + 取最左条目（生产里最常见的两种错误叠加）",
+  "trust": { "mode": "list", "list": ["10.0.0.0/8"] },
+  "source": { "headers": ["x-forwarded-for"], "singlesOverride": false },
+  "strategy": "leftmost",
+  "parse": { "malformed": "skip", "mapped": "fold", "port": "strip", "multiHeader": "join", "empty": "skip" },
+  "fallback": "literal-header",
+  "derivedClientPrivate": "allow",
+  "peerMode": "consult"
+}
